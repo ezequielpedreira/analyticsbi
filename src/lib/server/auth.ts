@@ -44,6 +44,6 @@ export async function getAuthContext(): Promise<AuthContext> {
 export async function authenticateMcp(req: Request): Promise<AuthContext | null> {
   const h = req.headers.get("authorization") ?? "";
   const m = h.match(/^Bearer\s+(aos_[A-Za-z0-9_-]{20,})$/);
-  if (!m) return null;
+  if (!m || !supabaseConfigured()) return null; // sem banco não há chaves válidas
   return container().store.resolveMcpKey(sha256(m[1]!));
 }
